@@ -1,1 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AssetManager Pro</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      background-color: #ffffff;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <iframe id="appFrame" allow="camera; geolocation; clipboard-write"></iframe>
 
+  <script>
+    // Ganti teks di dalam tanda kutip di bawah ini dengan URL Web App (/exec) Anda
+    const baseAppUrl = "https://script.google.com/macros/s/AKfycbzMe8i_x7mkHPTZNSYcwL0-3OJdd8qwmj99S7MQQrHn186HbwNJfyQPXZi-5kPFAt7P/exec";
+    
+    // Otomatis meneruskan parameter ?public_asset=... saat QR code di-scan
+    const currentParams = window.location.search;
+    document.getElementById("appFrame").src = baseAppUrl + currentParams;
+  </script>
+</body>
+</html>
